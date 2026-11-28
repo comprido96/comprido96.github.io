@@ -593,6 +593,8 @@ h3 { line-height: 1.18; }
 .article-metric-row span { margin-top: 0.45rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; }
 .article-table { margin-block: 3rem; border: 2px solid var(--line); background: var(--sheet); font-family: var(--font-mono); font-size: 0.68rem; }
 .article-table [role="row"] { display: grid; grid-template-columns: repeat(4, 1fr); }
+.article-table.cols-2 [role="row"] { grid-template-columns: repeat(2, 1fr); }
+.article-table.cols-3 [role="row"] { grid-template-columns: repeat(3, 1fr); }
 .article-table [role="row"] + [role="row"] { border-top: 1px solid var(--rule); }
 .article-table [role="row"] > span { padding: 0.75rem; border-right: 1px solid var(--rule); }
 .article-table [role="row"] > span:last-child { border-right: 0; }

@@ -4,7 +4,7 @@ title: "Freeze the evaluation before improving the model"
 slug: freeze-evaluation-before-optimization
 date: 2026-11-15 18:30:00 +0100
 last_modified: 2026-11-15
-order: 1
+order: 6
 category: Evaluation
 read_time: 5
 description: "A practical protocol for keeping model selection separate from the final measurement—and for knowing what a frozen evaluation does not prove."
