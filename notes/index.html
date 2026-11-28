@@ -8,7 +8,7 @@ permalink: /notes/
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Field notes by Federico Gambassi on AI evaluation, production agents, Rust systems, and operating software.">
-  <meta name="theme-color" content="#f3f0e8">
+  <meta name="theme-color" content="#f2f2f0">
   <link rel="canonical" href="{{ site.url }}/notes/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Federico Gambassi">
@@ -26,7 +26,9 @@ permalink: /notes/
   <link rel="alternate" type="application/rss+xml" title="Federico Gambassi — Field Notes" href="/notes/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script src="/theme.js" defer></script>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -43,6 +45,7 @@ permalink: /notes/
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/#work">Work</a><a href="/#services">Services</a><a href="/#method">Method</a><a class="nav-contact" href="/notes/">Notes</a>{% if site.coaching_enabled %}<a href="/coaching/">Coaching</a>{% endif %}<a href="/#about">About</a><a href="/#contact">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme" hidden><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
   </header>
 
@@ -58,24 +61,26 @@ permalink: /notes/
       <div class="section-index" id="archive-title">Latest notes</div>
       {% assign ordered_notes = site.posts | sort: "order" %}
       {% for post in ordered_notes %}
-      <article class="archive-entry{% if forloop.first %} archive-featured{% endif %}">
-        <div class="archive-meta"><span>{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span><span>{{ post.category }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time><span>{{ post.read_time }} min</span></div>
+      <article class="case-file archive-entry{% if forloop.first %} archive-featured{% endif %}">
+        <div class="case-meta"><span>Note {{ forloop.index | prepend: "0" | slice: -2, 2 }}</span><span>{{ post.category }}</span><span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time></span><span>{{ post.read_time }} min read</span></div>
+        <div class="archive-body">
         <div class="archive-copy">
           <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
           <p>{{ post.archive_description }}</p>
-          <a class="note-link" href="{{ post.url }}">Read note <span aria-hidden="true">→</span></a>
+          <a class="note-link" href="{{ post.url }}">Read the note <span aria-hidden="true">→</span></a>
         </div>
         {% if post.visual == "eval-freeze" %}
-        <div class="archive-visual eval-freeze-visual" aria-label="639 candidates became 586 verified examples, then split into 186 development and 400 frozen examples"><span>639<br><small>CANDIDATES</small></span><i>→</i><span>586<br><small>VERIFIED</small></span><i>↗</i><span>186<br><small>DEVELOP</small></span><strong>400<br><small>FROZEN</small></strong></div>
+        <div class="archive-visual eval-freeze-visual" role="img" aria-label="639 candidates became 586 verified examples, then split into 186 development and 400 frozen examples"><span>639<br><small>CANDIDATES</small></span><i>→</i><span>586<br><small>VERIFIED</small></span><i>↗</i><span>186<br><small>DEVELOP</small></span><strong>400<br><small>FROZEN</small></strong></div>
         {% elsif post.visual == "test-stack" %}
         <div class="archive-visual test-visual" aria-hidden="true"><span>HTTP</span><span>DOMAIN</span><span>PORTS</span><span>IN-MEMORY</span></div>
         {% elsif post.visual == "ablation" %}
-        <div class="archive-visual ablation-visual" aria-label="Exact match by training size: 500 examples 73.12 percent, 1,500 examples 95.70 percent, 5,000 examples 94.62 percent"><div><span>500</span><i style="--h:73.12%"></i><strong>73.12</strong></div><div><span>1.5k</span><i style="--h:95.7%"></i><strong>95.70</strong></div><div><span>5k</span><i style="--h:94.62%"></i><strong>94.62</strong></div></div>
+        <div class="archive-visual ablation-visual" role="img" aria-label="Exact match by training size: 500 examples 73.12 percent, 1,500 examples 95.70 percent, 5,000 examples 94.62 percent"><div><span>500</span><i style="--h:73.12%"></i><strong>73.12%</strong></div><div><span>1.5k</span><i style="--h:95.7%"></i><strong>95.70%</strong></div><div><span>5k</span><i style="--h:94.62%"></i><strong>94.62%</strong></div></div>
         {% elsif post.visual == "agent-loop" %}
         <div class="archive-visual agent-loop-visual" aria-hidden="true"><span>FRAME</span><i>→</i><span>DELEGATE</span><i>→</i><span>VERIFY</span><i>→</i><strong>ACCEPT</strong></div>
         {% else %}
         <div class="archive-visual test-visual" aria-hidden="true"><span>OBSERVE</span><span>BUILD</span><span>MEASURE</span><span>LEARN</span></div>
         {% endif %}
+        </div>
       </article>
       {% endfor %}
     </section>

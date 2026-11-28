@@ -7,7 +7,7 @@ layout: null
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Federico Gambassi builds measurable, reliable AI systems, LLM evaluations, agents, and production Rust and Python backends.">
-  <meta name="theme-color" content="#f3f0e8">
+  <meta name="theme-color" content="#f2f2f0">
   <meta name="google-site-verification" content="ojIvrpdsgTxnOfyPHJ0aoXf3Ipkm-PmNmNLG2PYVqM8">
   <link rel="canonical" href="https://comprido96.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Federico Gambassi — Field Notes" href="https://comprido96.github.io/notes/feed.xml">
@@ -65,7 +65,9 @@ layout: null
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script src="/theme.js" defer></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -100,6 +102,7 @@ layout: null
         <a href="#about">About</a>
         <a class="nav-contact" href="#contact">Contact</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme" hidden><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
   </header>
 
@@ -108,16 +111,17 @@ layout: null
       <div class="hero-copy">
         <p class="eyebrow hero-kicker">Independent AI Systems Engineer · Florence, Italy</p>
         <h1 id="hero-title">AI systems that can be measured, trusted, and shipped.</h1>
-        <p class="hero-deck">I design and build LLM agents, evaluation systems, and production backends for teams that need reliable software—not another demo.</p>
+        <p class="hero-deck">I design and build <span class="hl">LLM agents</span>, <span class="hl">evaluation systems</span>, and <span class="hl">production backends</span> for teams that need reliable software—not another demo.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#evidence">See the evidence <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#evidence">See the evidence <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="cv.pdf">Download CV (PDF)</a>
         </div>
       </div>
 
       <aside class="brief" aria-label="Practice overview">
         <div class="brief-heading">
-          <span>Operating brief</span>
+          <span>At a glance</span>
           <span>2026.11</span>
         </div>
         <ol>
@@ -126,9 +130,9 @@ layout: null
           <li><span>03</span> Rust and Python backends</li>
         </ol>
         <div class="brief-meta">
-          <p><span>Mode</span> Remote / async-first</p>
-          <p><span>Overlap</span> EU + US East</p>
-          <p><span>Language</span> English / Italian</p>
+          <p><span>Work mode</span> Remote, async-first</p>
+          <p><span>Time zones</span> EU + US East overlap</p>
+          <p><span>Languages</span> English, Italian</p>
         </div>
         <svg class="brief-diagram" viewBox="0 0 420 120" role="img" aria-labelledby="diagram-title diagram-desc">
           <title id="diagram-title">System delivery loop</title>
@@ -151,22 +155,22 @@ layout: null
     </section>
 
     <section class="evidence" id="evidence" aria-label="Selected evidence">
-      <div class="shell evidence-grid">
-        <a class="metric" href="https://github.com/comprido96/comando">
-          <strong>98.5%</strong>
-          <span>Frozen-eval exact match</span>
-          <small>comando · measured result ↗</small>
-        </a>
-        <a class="metric" href="https://github.com/comprido96/dymora-engineering">
-          <strong>1,049</strong>
-          <span>Automated tests</span>
-          <small>Production Rust system ↗</small>
-        </a>
-        <a class="metric" href="https://github.com/comprido96/dymora-engineering">
-          <strong>~63k</strong>
-          <span>Lines of production Rust</span>
-          <small>Solo-built and operated ↗</small>
-        </a>
+      <div class="shell">
+        <div class="evidence-panel">
+          <p class="panel-bar">Results you can check</p>
+          <div class="evidence-grid">
+            <a class="metric" href="https://github.com/comprido96/comando">
+              <strong>+8.25 pp</strong>
+              <span>A fine-tuned 4B model over the best prompted baseline, on a frozen 400-example set. Data and raw predictions are public.</span>
+              <small>comando · measured result ↗</small>
+            </a>
+            <a class="metric" href="/work/dymora/">
+              <strong>Live</strong>
+              <span>A subscription product with paying customers and hardware on customer premises, built and operated alone.</span>
+              <small>Production system ↗</small>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -214,62 +218,49 @@ layout: null
           <h2 id="services-title">Three ways to make the system work.</h2>
         </div>
 
-        <div class="services-grid">
-          <article class="service service-featured">
-            <div class="service-head">
-              <span class="service-number">01</span>
-              <svg class="service-visual" viewBox="0 0 160 96" role="img" aria-label="Evaluation samples passing through a quality gate">
-                <path d="M16 20H72M16 48H72M16 76H72M88 12V84M104 24H144M104 48H136M104 72H148" />
-                <circle cx="16" cy="20" r="4"/><circle cx="16" cy="48" r="4"/><circle cx="16" cy="76" r="4"/>
-              </svg>
-            </div>
-            <div class="service-copy">
-              <p class="service-tag">Primary practice</p>
-              <h3>LLM reliability &amp; eval hardening</h3>
-              <p>Replace “it seems to work” with frozen evals, regression gates, and actionable failure analysis.</p>
-              <ul>
-                <li>Measured baseline</li>
-                <li>Release gate</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service">
-            <div class="service-head">
-              <span class="service-number">02</span>
-              <svg class="service-visual" viewBox="0 0 160 96" role="img" aria-label="An agent connected to three controlled tools">
-                <circle cx="80" cy="48" r="18"/><circle cx="24" cy="18" r="9"/><circle cx="136" cy="18" r="9"/><circle cx="80" cy="84" r="9"/>
-                <path d="M65 38L32 23M95 38L128 23M80 66V75" />
-              </svg>
-            </div>
-            <div class="service-copy">
-              <h3>Production LLM agents</h3>
-              <p>Connect models to real APIs and data with typed tools and deterministic validation outside the model.</p>
-              <ul>
-                <li>Controlled tools</li>
-                <li>Observable runs</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service">
-            <div class="service-head">
-              <span class="service-number">03</span>
-              <svg class="service-visual" viewBox="0 0 160 96" role="img" aria-label="Three backend layers connected vertically">
-                <rect x="22" y="12" width="116" height="18"/><rect x="34" y="39" width="92" height="18"/><rect x="46" y="66" width="68" height="18"/>
-                <path d="M80 30V39M80 57V66" />
-              </svg>
-            </div>
-            <div class="service-copy">
-              <h3>Rust &amp; Python backends</h3>
-              <p>Build the service beneath the AI feature: APIs, workflows, persistence, billing, and operational controls.</p>
-              <ul>
-                <li>Tested boundaries</li>
-                <li>Operating notes</li>
-              </ul>
-            </div>
-          </article>
-        </div>
+        <table class="services-table">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Number</span></th><th scope="col">Service</th><th scope="col">What you get</th></tr>
+          </thead>
+          <tbody>
+            <tr class="service-featured">
+              <td class="service-number">01</td>
+              <td class="service-name">
+                <h3>LLM reliability &amp; eval hardening</h3>
+                <p class="service-tag">Primary practice</p>
+              </td>
+              <td class="service-copy">
+                <p>Replace “it seems to work” with frozen evals, regression gates, and actionable failure analysis.</p>
+                <ul>
+                  <li>Measured baseline</li>
+                  <li>Release gate</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="service-number">02</td>
+              <td class="service-name"><h3>Production LLM agents</h3></td>
+              <td class="service-copy">
+                <p>Connect models to real APIs and data with typed tools and deterministic validation outside the model.</p>
+                <ul>
+                  <li>Controlled tools</li>
+                  <li>Observable runs</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="service-number">03</td>
+              <td class="service-name"><h3>Rust &amp; Python backends</h3></td>
+              <td class="service-copy">
+                <p>Build the service beneath the AI feature: APIs, workflows, persistence, billing, and operational controls.</p>
+                <ul>
+                  <li>Tested boundaries</li>
+                  <li>Operating notes</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
         <a class="section-cta" href="#contact">Tell me what you are building <span aria-hidden="true">→</span></a>
       </div>
@@ -292,7 +283,7 @@ layout: null
         <div class="case-layout">
           <div class="case-copy">
             <h3>Solo-building a production SaaS without treating correctness as a luxury.</h3>
-            <p>A live product with paying customers, a ~63k-line Rust core, and 1,049 automated tests. The case study covers architecture, billing idempotency, guarded transitions, and lessons from operating the system.</p>
+            <p>A live subscription product with paying customers. The case study covers guarded lifecycle transitions, billing proven in a sandbox before production, rollback-tested migrations, and the operating rules incidents left behind.</p>
             <a class="text-link" href="/work/dymora/">Read the case study <span aria-hidden="true">→</span></a>
           </div>
           <div class="architecture" role="img" aria-label="Simplified diagram showing a domain core surrounded by API, database, billing, and operations adapters">
@@ -411,6 +402,7 @@ layout: null
           <h2 id="about-title">From architecture to operation.</h2>
           <p class="about-lead">I’m Federico, an AI and backend engineer who builds and operates production systems end to end.</p>
           <p>Over four years across AI, Rust, and Python. Founder of Dymora. Best with teams that value measurable results and direct communication.</p>
+          <p>Currently: independent engineer on an enterprise AI platform build (under NDA).</p>
           <div class="about-links">
             <a href="https://github.com/comprido96">GitHub ↗</a>
             <a href="cv.pdf">Download CV ↓</a>

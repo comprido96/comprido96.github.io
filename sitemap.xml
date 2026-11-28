@@ -13,5 +13,5 @@ permalink: /sitemap.xml
   {% for indexed_page in indexed_pages %}
   <url><loc>{{ site.url }}{{ indexed_page.url }}</loc><lastmod>{{ indexed_page.last_modified }}</lastmod></url>
   {% endfor %}
-  <url><loc>{{ site.url }}/privacy/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>{{ site.url }}/privacy/</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

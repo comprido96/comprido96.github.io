@@ -47,7 +47,7 @@ From 639 candidates, 586 were kept after a complete manual review by one annotat
 
 The 1,500-example LoRA adapter reached 98.5% exact match and 98.73% action F1, with no invalid outputs. The strongest prompted baseline, gpt-5-mini, reached 90.25% exact match and 91.72% action F1.
 
-<div class="work-result-bars" aria-label="Exact-match comparison"><div><span>Qwen3-4B + LoRA</span><i style="--score:98.5%"></i><strong>98.5%</strong></div><div><span>gpt-5-mini · 8-shot</span><i style="--score:90.25%"></i><strong>90.25%</strong></div><div><span>Claude Haiku 4.5 · 8-shot</span><i style="--score:88%"></i><strong>88.0%</strong></div></div>
+<div class="work-result-bars" role="img" aria-label="Exact-match comparison: Qwen3-4B + LoRA 98.5 percent; gpt-5-mini 8-shot 90.25 percent; Claude Haiku 4.5 8-shot 88.0 percent"><div><span>Qwen3-4B + LoRA</span><i style="--score:98.5%"></i><strong>98.5%</strong></div><div><span>gpt-5-mini · 8-shot</span><i style="--score:90.25%"></i><strong>90.25%</strong></div><div><span>Claude Haiku 4.5 · 8-shot</span><i style="--score:88%"></i><strong>88.0%</strong></div></div>
 
 ## Why the smaller model won
 

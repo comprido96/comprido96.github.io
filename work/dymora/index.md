@@ -16,8 +16,6 @@ last_modified: 2026-11-15
 metrics:
   - value: "1,049"
     label: "automated tests"
-  - value: "~63k"
-    label: "lines of Rust"
   - value: "49"
     label: "API paths"
   - value: "41"
@@ -62,7 +60,7 @@ Production artifacts are immutable. Promotion is a deliberate human action again
 ## What the evidence supports
 
 - The product is live and serves paying customers.
-- The core service contains about 63,000 lines of Rust and exposes 49 documented API paths.
+- The core service exposes 49 documented API paths.
 - The suite contains 1,049 tests across unit, HTTP-level integration, and database-invariant coverage.
 - All 41 migrations have tested down paths.
 

@@ -40,7 +40,7 @@ A second suite runs against Postgres to verify what the type system and in-memor
 
 This division is deliberate. Most behavior should be tested quickly at the application boundary. Database-specific guarantees deserve slower, focused tests against the real database—not faith that the fake behaves identically.
 
-<div class="article-metric-row" aria-label="Selected Dymora engineering metrics"><div><strong>1,049</strong><span>tests</span></div><div><strong>~63k</strong><span>Rust LOC</span></div><div><strong>49</strong><span>API paths</span></div></div>
+<div class="article-metric-row" aria-label="Selected Dymora engineering metrics"><div><strong>1,049</strong><span>tests</span></div><div><strong>49</strong><span>API paths</span></div></div>
 
 ## The operational payoff
 
