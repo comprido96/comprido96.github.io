@@ -146,7 +146,8 @@ a:hover { color: var(--link); }
 
 .wordmark { margin-right: auto; }
 
-.theme-toggle {
+.theme-toggle,
+.language-toggle {
   min-width: 52px;
   display: flex;
   align-items: center;
@@ -158,8 +159,16 @@ a:hover { color: var(--link); }
   color: var(--ink);
   cursor: pointer;
 }
-.theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { background: var(--bar); color: var(--signal); }
+.theme-toggle[hidden],
+.language-toggle[hidden] { display: none; }
+.theme-toggle:hover,
+.language-toggle:hover { background: var(--bar); color: var(--signal); }
+.language-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
 .theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle .icon-sun { display: var(--icon-sun); }
 .theme-toggle .icon-moon { display: var(--icon-moon); }
@@ -340,11 +349,28 @@ h3 { line-height: 1.18; }
 .section { padding-block: var(--space-section); }
 .section-index { padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); color: var(--signal-dark); }
 .section-intro { display: grid; grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1.58fr); gap: 2rem 5rem; padding-top: clamp(2.2rem, 5vw, 4.5rem); }
-.section-intro .eyebrow { grid-column: 1; }
+.section-intro-side { min-width: 0; grid-column: 1; grid-row: 1 / span 2; }
+.section-intro-side .eyebrow { margin-bottom: 0; }
 .section-intro h2,
 .section-intro > p:last-child { grid-column: 2; }
 .section-intro h2 { grid-row: 1 / span 2; }
 .section-intro > p:last-child { max-width: 700px; margin-top: -0.7rem; color: var(--muted); font-size: 1.1rem; }
+
+.section-mark {
+  width: min(190px, 100%);
+  height: auto;
+  display: block;
+  margin-top: clamp(1.7rem, 3vw, 2.5rem);
+  color: var(--signal-dark);
+}
+.section-mark .mark-frame { fill: var(--sheet); stroke: var(--line); stroke-width: 1.5; }
+.section-mark .mark-grid { fill: none; stroke: var(--grid); stroke-width: 1; }
+.section-mark .mark-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+.section-mark .mark-muted { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.section-mark .mark-accent { fill: var(--signal); stroke: var(--signal); stroke-width: 1.5; }
+.section-mark .mark-accent-line { fill: none; stroke: var(--on-signal); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+.section-mark .mark-dot { fill: var(--sheet); stroke: currentColor; stroke-width: 2; }
+.section-mark .mark-label { fill: var(--muted); font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.08em; }
 
 .system-map {
   position: relative;
@@ -438,9 +464,12 @@ h3 { line-height: 1.18; }
 .method { border-block: 2px solid var(--line); background: var(--night); color: var(--ink); }
 .method .section-index { border-color: var(--line); color: var(--signal); }
 .method .eyebrow { color: var(--night-muted); }
-.method-heading { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 8vw, 8rem); padding-top: clamp(2.5rem, 6vw, 5rem); align-items: end; }
-.method-heading h2 { margin-bottom: 0; }
-.method-heading > p { margin-bottom: 0.5rem; color: var(--night-muted); font-size: 1.08rem; }
+.method-heading { display: grid; grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1.58fr); gap: 2rem 5rem; padding-top: clamp(2.5rem, 6vw, 5rem); }
+.method-heading .section-intro-side { grid-row: 1 / span 2; }
+.method-heading h2 { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+.method-heading > p { max-width: 700px; grid-column: 2; grid-row: 2; margin: -0.7rem 0 0; color: var(--night-muted); font-size: 1.08rem; }
+.method .section-mark .mark-frame { fill: var(--night); }
+.method .section-mark .mark-muted { fill: var(--sheet); }
 .method-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(3rem, 7vw, 6rem) 0 0; padding: 0; border-block: 1px solid var(--line); list-style: none; }
 .method-steps li { padding: 1.4rem 1.4rem 1.8rem 0; border-right: 1px solid var(--line); }
 .method-steps li + li { padding-left: 1.4rem; }
@@ -769,13 +798,17 @@ h3 { line-height: 1.18; }
   .nav-disclosure nav a:last-child { border-bottom: 0; }
 
   .section-intro { grid-template-columns: 1fr; gap: 0.5rem; }
-  .section-intro .eyebrow,
+  .section-intro .section-intro-side,
   .section-intro h2,
   .section-intro > p:last-child { grid-column: 1; grid-row: auto; }
   .case-layout { grid-template-columns: 1fr; }
   .case-copy { border-right: 0; border-bottom: 1px solid var(--line); }
   .architecture { min-height: 340px; }
-  .method-heading { grid-template-columns: 1fr; }
+  .method-heading { grid-template-columns: 1fr; gap: 1.5rem; }
+  .method-heading .section-intro-side,
+  .method-heading h2,
+  .method-heading > p { grid-column: 1; grid-row: auto; }
+  .method-heading > p { margin-top: 0; }
   .about-layout { grid-template-columns: minmax(280px, 0.75fr) minmax(0, 1.25fr); gap: 3rem; }
   .about-plate { min-height: 460px; }
   .contact-layout { grid-template-columns: 1fr; }

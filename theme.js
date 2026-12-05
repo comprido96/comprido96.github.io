@@ -10,7 +10,13 @@
 
   function sync() {
     var theme = current();
-    var label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    var italian = root.getAttribute("lang") === "it";
+    var label;
+    if (italian) {
+      label = theme === "dark" ? "Passa al tema chiaro" : "Passa al tema scuro";
+    } else {
+      label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    }
     document.querySelectorAll(".theme-toggle").forEach(function (button) {
       button.hidden = false;
       button.setAttribute("aria-label", label);
@@ -28,6 +34,8 @@
     try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked: choice lasts this page only */ }
     sync();
   });
+
+  document.addEventListener("languagechange", sync);
 
   sync();
 })();
