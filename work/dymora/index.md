@@ -6,7 +6,7 @@ sitemap: true
 order: 1
 case_number: "001"
 discipline: "Production SaaS"
-role: "Founder · Solo engineer"
+role: "Co-founder · Solo engineer"
 title: "Correctness when the team is one."
 description: "How a solo-built Rust SaaS uses explicit boundaries, guarded transitions, and 1,049 tests to make production operation manageable."
 index_description: "A live Rust SaaS with paying customers, explicit architectural boundaries, and operating rules shaped by production incidents."
